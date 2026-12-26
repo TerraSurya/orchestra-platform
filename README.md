@@ -47,6 +47,12 @@ Install the rendered directory only. Follow the [installation guide](docs/SKILLS
 | [OPERATIONS_AND_TROUBLESHOOTING.md](docs/OPERATIONS_AND_TROUBLESHOOTING.md) | Runtime directory layout, `config.toml`, `systemd` timer, crash recovery, and failure fixes |
 | [PLATFORM_ONBOARDING.md](docs/PLATFORM_ONBOARDING.md) | 6-phase AI Agent playbook for adding future worker platforms + official technical references |
 
+## Versioned artifacts
+
+PR and main checks build `orchestra-platform-assets` after the native tests pass. The [workflow](.github/workflows/ci.yml) pins a shared archive validator by commit. A `vX.Y.Z` tag must match the manifest version. These checks upload temporary artifacts only. Tags and publication require separate approval.
+
+Check `COMMIT_SHA` against the checked-out revision (the test merge commit for a PR), run `sha256sum --check --strict SHA256SUMS` and unpack `orchestra-platform-vX.Y.Z.tar.gz` into an empty directory. The version in `plugin/plugin.json` must match `pyproject.toml` and the locked project. Extract to a permanent location. Run the Quick Start there to install the locked runtime and render a fresh plugin. Only install the rendered directory. The archive includes the template, code, documentation, tests and licenses. Virtual environments and machine-specific rendered files stay local.
+
 ## Source and licensing
 
 Imported from [Plugin Agent at `2faf592`](https://github.com/TerraSurya/plugin-agent/tree/2faf592ca6110263b069e1de532ca02f926b2765/platforms/antigravity/orchestra-platform). See the [original commit history](https://github.com/TerraSurya/plugin-agent/commits/2faf592ca6110263b069e1de532ca02f926b2765/platforms/antigravity/orchestra-platform) and [migration issue](https://github.com/TerraSurya/plugin-agent/issues/176). Submit future changes here.
