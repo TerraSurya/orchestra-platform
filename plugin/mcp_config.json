@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mcp": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/path/to/orchestra-platform",
+        "run",
+        "--offline",
+        "orchestra-mcp"
+      ]
+    }
+  }
+}
